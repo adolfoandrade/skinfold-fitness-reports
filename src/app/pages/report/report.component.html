@@ -1,0 +1,44 @@
+<section class="page">
+  @if (report) {
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Fitness Report: {{ report.input.clientName }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ report.input.measuredAt | date: 'medium' }} · {{ report.input.method | uppercase }}
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="metrics">
+          <div class="metric"><span>Body Fat %</span><strong>{{ report.bodyFatPercent | number: '1.1-1' }}%</strong></div>
+          <div class="metric"><span>Category</span><strong>{{ report.bodyFatCategory }}</strong></div>
+          <div class="metric"><span>Lean Mass</span><strong>{{ report.leanMassKg | number: '1.1-1' }} kg</strong></div>
+          <div class="metric"><span>Fat Mass</span><strong>{{ report.fatMassKg | number: '1.1-1' }} kg</strong></div>
+          <div class="metric"><span>BMI</span><strong>{{ report.bmi | number: '1.1-1' }}</strong></div>
+          <div class="metric"><span>Sum Skinfold</span><strong>{{ report.sumSkinfoldMm | number: '1.1-1' }} mm</strong></div>
+        </div>
+
+        <h3>Used Sites</h3>
+        <div class="sites">
+          @for (site of report.usedSites; track site.name) {
+            <div>{{ site.name }}</div>
+            <div>{{ site.valueMm | number: '1.1-1' }} mm</div>
+          }
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <a mat-stroked-button routerLink="/">New assessment</a>
+        <button mat-flat-button color="primary" (click)="printReport()">Print / Save PDF</button>
+      </mat-card-actions>
+    </mat-card>
+  } @else {
+    <mat-card>
+      <mat-card-title>No report available</mat-card-title>
+      <mat-card-content>Please create an assessment first.</mat-card-content>
+      <mat-card-actions>
+        <a mat-flat-button color="primary" routerLink="/">Go to data entry</a>
+      </mat-card-actions>
+    </mat-card>
+  }
+</section>
